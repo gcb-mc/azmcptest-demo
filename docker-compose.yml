@@ -1,0 +1,16 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      - AZURE_FOUNDRY_ENDPOINT=https://foundry-azmcptest.services.ai.azure.com/api/projects/proj-default
+    volumes:
+      - ${HOME}/.azure:/root/.azure:ro  # For DefaultAzureCredential
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
